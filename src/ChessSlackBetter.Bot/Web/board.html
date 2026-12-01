@@ -67,8 +67,13 @@
     .status.your-turn { background: var(--accent-soft); border-color: var(--accent); }
     .board-area { position: relative; }
     #board { width: var(--board); height: var(--board); }
+    /* Always takes its space (just hidden) so nothing below it jumps when it appears. */
     .history-banner {
-      display: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      visibility: hidden;
       margin-top: 10px;
       padding: 6px 12px;
       border-radius: 8px;
@@ -77,7 +82,7 @@
       color: var(--muted);
       font-size: 14px;
     }
-    .history-banner.shown { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .history-banner.shown { visibility: visible; }
     .controls { display: flex; gap: 6px; margin-top: 12px; }
     button {
       font: inherit;
@@ -151,16 +156,16 @@
         <div class="choices" id="promotion-choices"></div>
       </div>
     </div>
-    <div class="history-banner" id="history-banner">
-      <span id="history-text"></span>
-      <button class="link-button" id="back-to-live">Back to the current position</button>
-    </div>
     <div class="controls">
       <button id="first" title="Start (Home)" aria-label="Start">⏮</button>
       <button id="prev" title="Back (←)" aria-label="Back">◀</button>
       <button id="next" title="Forward (→)" aria-label="Forward">▶</button>
       <button id="last" title="Current position (End)" aria-label="Current position">⏭</button>
       <button id="flip" title="Flip board (F)" aria-label="Flip board">⇅</button>
+    </div>
+    <div class="history-banner" id="history-banner">
+      <span id="history-text"></span>
+      <button class="link-button" id="back-to-live">Back to the current position</button>
     </div>
     <div class="error" id="error" role="alert"></div>
   </section>
